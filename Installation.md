@@ -33,7 +33,9 @@ cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled
 ```
 
 ##### And mysql user and mysql group
-Initlize
+useradd mysql
+
+##### Initlize
 ```
 sudo scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin
 ```
