@@ -28,11 +28,17 @@ drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
 ```
 
 ##### Cmake
-```cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-terocks```
+```
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-terocks
+```
 
 ##### And mysql user and mysql group
 Initlize
-```sudo scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin```
+```
+sudo scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin
+```
 
 ##### Add localTempdir to enable terark zip table:
-```sudo env TerarkZipTable_localTempDir=/usr/local/mysql-terocks/terark-datadir ./mysqld --user=mysql```
+```
+sudo env TerarkZipTable_localTempDir=/usr/local/mysql-terocks/terark-datadir ./mysqld --user=mysql
+```
