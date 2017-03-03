@@ -16,9 +16,13 @@ Clone the project and submodules
 Run `export WITH_TEROCKS=path/to/terark_zip_table` to enviroment variables to add static terark library in compile. The terark_zip_table directories looks like:
 > total 20
 > drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 bin
+
 > drwxrwxr-x. 3 terark terark 4096 Feb 24 18:13 include
+
 > drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib
+
 > drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
+
 > -rw-rw-r--. 1 terark terark   68 Feb 24 18:13 package.buildtime.txt
 
 ##### Cmake
