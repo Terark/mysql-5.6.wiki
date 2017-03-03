@@ -14,16 +14,14 @@ Clone the project and submodules
 > git submodule update
 
 Run `export WITH_TEROCKS=path/to/terark_zip_table` to enviroment variables to add static terark library in compile. The terark_zip_table directories looks like:
-> total 20
-> drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 bin
-
-> drwxrwxr-x. 3 terark terark 4096 Feb 24 18:13 include
-
-> drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib
-
-> drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
-
-> -rw-rw-r--. 1 terark terark   68 Feb 24 18:13 package.buildtime.txt
+```
+total 20
+drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 bin
+drwxrwxr-x. 3 terark terark 4096 Feb 24 18:13 include
+drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib
+drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
+-rw-rw-r--. 1 terark terark   68 Feb 24 18:13 package.buildtime.txt
+```
 
 ##### Cmake
 `cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-terocks`
