@@ -9,7 +9,7 @@ sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git
 ```
 
-Clone the project and submodules
+#### Clone the project and submodules
 ```
 git clone https://github.com/facebook/mysql-5.6.git
 cd mysql-5.6
@@ -17,7 +17,10 @@ git submodule init
 git submodule update
 ```
 
-Run `export WITH_TEROCKS=path/to/terark_zip_table` to enviroment variables to add static terark library in compile. The terark_zip_table directories looks like:
+#### Export WITH_TEROCKS before compile
+Run `export WITH_TEROCKS=path/to/terark_zip_table` to enviroment variables to add static terark library in compile. 
+
+The terark_zip_table directories looks like:
 ```
 total 20
 drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 bin
