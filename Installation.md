@@ -36,7 +36,12 @@ cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled
 ```
 
 #### 5.And mysql user and mysql group
-useradd mysql
+Create mysql user if there not exist in the os
+
+```
+groupadd mysql
+useradd -g mysql mysql
+```
 
 #### 6.Initlize MySQL
 ```
