@@ -17,7 +17,13 @@ git submodule init
 git submodule update
 ```
 
-#### 3.Export WITH_TEROCKS before compile
+#### 3.Get libdivsufsort
+Download libdivsufsort.zip, unzip it, and add the directory to PATH
+```
+export PATH=path/to/libdivsufsort:$PATH
+```
+
+#### 4.Get TerarkDB and export WITH_TEROCKS before compile
 Run `export WITH_TEROCKS=path/to/terark_zip_table` export WITH_TEROCKS to enviroment variables in order to add static terark library when compile. 
 
 The terark_zip_table directories looks like:
@@ -30,25 +36,45 @@ drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
 -rw-rw-r--. 1 terark terark   68 Feb 24 18:13 package.buildtime.txt
 ```
 
-#### 4.Cmake
+#### 5.Make
 ```
-cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-terocks
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/myrocks
+make
+sudo make install
 ```
 
-#### 5.And mysql user and mysql group
-Create mysql user if there not exist in the os
+#### 6.And mysql user and mysql group
+Create mysql user and user group if there not exist in the os:
 
 ```
 groupadd mysql
 useradd -g mysql mysql
 ```
 
-#### 6.Initlize MySQL
+#### 7.Set up my.cnf
+To enable RocksDB storage engine, you need to set at least the following parameters in my.cnf.
 ```
-sudo scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin
+[mysqld]
+rocksdb
+default-storage-engine=rocksdb
+skip-innodb
+default-tmp-storage-engine=MyISAM
+collation-server=latin1_bin #(or utf8_bin, binary)
+
+log-bin
+binlog-format=ROW
 ```
 
-#### 7.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable:
+
+#### 7.Initlize MySQL
 ```
-sudo env TerarkZipTable_localTempDir=/usr/local/mysql-terocks/terark-datadir ./mysqld --user=mysql
+scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin
+```
+
+#### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable:
+```
+mkdir terark-datadir
+env TerarkZipTable_localTempDir=/usr/local/mysql-terocks/terark-datadir ./mysqld --user=mysql
 ```
