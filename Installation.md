@@ -17,35 +17,41 @@ git submodule init
 git submodule update
 ```
 
-#### 3.Get libdivsufsort
-Download libdivsufsort.zip, unzip it, and add the directory to PATH
+#### 3.Get TerarkDB package
+Download our package and unzip it, it will looks like:
 ```
-export PATH=path/to/libdivsufsort:$PATH
+total 16
+drwxrwxr-x 4 terark terark 4096 3月   8 10:03 ./
+drwxrwxr-x 6 terark terark 4096 3月   8 09:46 ../
+drwxrwxr-x 2 terark terark 4096 3月   8 09:48 libdivsufsort/
+drwxrwxr-x 2 terark terark 4096 3月   8 10:03 terark-zip-rocksdb/
+```
+Then run 
+```
+export WITH_TEROCKS=path/to/terark-package/terark_zip_table
+```
+ export WITH_TEROCKS to enviroment variables in order to add static terark library when compile. 
+
+Add libdivsufsort to PATH:
+```
+export PATH=path/to/terark-package/libdivsufsort:$PATH
 ```
 
-#### 4.Get TerarkDB and export WITH_TEROCKS before compile
-Run `export WITH_TEROCKS=path/to/terark_zip_table` export WITH_TEROCKS to enviroment variables in order to add static terark library when compile. 
 
-The terark_zip_table directories looks like:
-```
-total 20
-drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 bin
-drwxrwxr-x. 3 terark terark 4096 Feb 24 18:13 include
-drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib
-drwxrwxr-x. 2 terark terark 4096 Feb 24 18:13 lib_static
--rw-rw-r--. 1 terark terark   68 Feb 24 18:13 package.buildtime.txt
-```
-
-#### 5.Make
+#### 4.Make and install
 ```
 mkdir build
 cd build
-cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" -DCMAKE_INSTALL_PREFIX=/usr/local/myrocks
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
+-DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 \
+-DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 \
+-DCMAKE_CXX_FLAGS="-march=native" \
+-DCMAKE_INSTALL_PREFIX=/usr/local/mysql-on-terarkdb
 make
 sudo make install
 ```
 
-#### 6.And mysql user and mysql group
+#### 5.And mysql user and mysql group
 Create mysql user and user group if there not exist in the os:
 
 ```
@@ -53,7 +59,7 @@ groupadd mysql
 useradd -g mysql mysql
 ```
 
-#### 7.Set up my.cnf
+#### 6.Set up my.cnf
 To enable RocksDB storage engine, you need to set at least the following parameters in my.cnf.
 ```
 [mysqld]
@@ -70,11 +76,16 @@ binlog-format=ROW
 
 #### 7.Initlize MySQL
 ```
-scripts/mysql_install_db --basedir=/usr/local/mysql-terocks --datadir=/usr/local/mysql-terocks/data --user=mysql --log-bin=/usr/local/mysql-terocks/data/terark-1-bin
+scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
+--datadir=/usr/local/mysql-on-terarkdb/data \
+--user=mysql --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
 #### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable:
+To enable Terark algorithms, we need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
 ```
+cd /usr/local/mysql-on-terarkdb
 mkdir terark-datadir
-env TerarkZipTable_localTempDir=/usr/local/mysql-terocks/terark-datadir ./mysqld --user=mysql
+env TerarkZipTable_localTempDir=/usr/local/mysql-on-terarkdb/terark-datadir ./mysqld --user=mysql
 ```
+More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
