@@ -86,7 +86,8 @@ To enable Terark algorithms, we need to set the environment variables. Only `Ter
 ```
 cd /usr/local/mysql-on-terarkdb
 mkdir terark-datadir
-sudo env TerarkZipTable_localTempDir=$PWD/terark-tempdir support-files/mysql.server start \ 
+sudo env TerarkZipTable_localTempDir=$PWD/terark-tempdir \
+support-files/mysql.server start \ 
 --defaults-file=path/to/my.cnf
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
