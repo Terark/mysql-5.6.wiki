@@ -5,6 +5,10 @@ MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com
 ## Try MySQL on TerarkDB
 TODO
 
+
+## FAQ
+[[FAQ]]
+
 ## Contact US
 - contact@terark.com
 - [www.terark.com](http://www.terark.com)
