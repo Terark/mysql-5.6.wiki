@@ -1,4 +1,6 @@
 - [[Home]]
 - Installations
+  - Binary Installation
+  - Compile From Source
 - Benchmarks
 - [[FAQ]]
