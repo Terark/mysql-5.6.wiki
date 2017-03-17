@@ -1,2 +1,2 @@
-## What is the most suitable workload for MySQL on TerarkDB?
-Random Read heavy, text rich data.
+## What is the best workload for MySQL on TerarkDB?
+The best workloads are random read heavy on text rich data, but still works OK on other workloads.
