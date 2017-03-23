@@ -10,7 +10,7 @@
   - 5.4.数据远大于内存（内存2GB）
 
 ### 1.前言
-(MyRocks)[https://github.com/facebook/mysql-5.6]是使用了 (RocksDB)[https://github.com/facebook/rocksdb] 作为存储引擎的MySQL. (MySQL on TerarkDB)[https://github.com/Terark/mysql-on-terarkdb] 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL.
+[MyRocks](https://github.com/facebook/mysql-5.6)是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的MySQL. [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL.
 
 ### 2.测试方式
 - 测试工具
@@ -37,10 +37,11 @@
 - 压缩率如下:
 
 ### 5.读性能
-- 内存限制为通过内核启动参数限制系统使用的内存大小
+- 内存限制为通过 cgroup 限制数据库的内存使用
 - 其中 RocksDB 开启 allow_mmap_reads 选项，BlockSize 为 16k
 - TerarkDB 使用默认配置选项
 - MySQL 使用默认配置选项
+- MySQL 使用文件IO接口读取文件，cgroups 无法限制系统缓存，所以使用内核参数限制内存
 - 测试客户端均在内网的其他服务器运行
 
 所有的读测试均分为**均匀分布**与**齐普夫分布**。
@@ -49,9 +50,9 @@
 - 此时不限制内存使用,为64GB.RocksDB的 block_cache_size 设为 32G
 
 #### 5.2.数据略小于内存（内存8GB）
-- 此时限制系统内存为8.6G,除去系统使用部分,数据库可使用内存差不多为 8G
 - 此种情况下内存比数据略大，RocksDB的 block_cache_size 设置为 2G 
 - TerarkDB 需要的内存只有 3.8G，远小于8G，不影响性能
+- MySQL的测试中限制系统内存为8.6G,除去系统使用部分,数据库可使用内存差不多为 8G
 - 读95/99分位延迟数据为均匀分布测试结果
 
 #### 5.3.数据略大于内存（内存4GB）
