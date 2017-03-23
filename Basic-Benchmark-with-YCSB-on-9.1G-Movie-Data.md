@@ -32,15 +32,11 @@
 
 #### 2.1.硬件配置
 
-Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
-
-Kingston 16G @ 2133 MHz x4 (64G Total)
-
-SanDisk SD8SBAT256G1122 (256G SSD)
-
-CentOS 7
-
-虚拟机系统: CentOS 7
+- Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
+- Kingston 16G @ 2133 MHz x4 (64G Total)
+- SanDisk SD8SBAT256G1122 (256G SSD)
+- CentOS 7
+- 虚拟机系统: CentOS 7
 
 ### 3.写性能
 - 以下为**写入速度**与**95/99分位延迟数据**：
