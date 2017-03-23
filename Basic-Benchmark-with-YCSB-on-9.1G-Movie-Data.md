@@ -1,6 +1,7 @@
 ### 目录
 - 1.前言
 - 2.测试方式
+  - 2.1 硬件配置
 - 3.写性能
 - 4.压缩率
 - 5.读性能
@@ -25,8 +26,16 @@
   - 官方原版 MySQL-5.6,使用 InnoDB 作为存储引擎
   - Facebook 的 [MyRocks](https://github.com/facebook/mysql-5.6),使用 RocksDB 作为存储引擎
   - Terark 的 [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb),使用 TerarkDB 作为存储引擎
+- 测试的数据库均运行在虚拟机中,YCSB运行在虚拟机所在系统中
 - 读性能测试均是**均匀分布**与**齐普夫(Zipf)分布**测试
 - 这里测量了读95/99分位延迟数据
+
+#### 2.1.硬件配置
+
+Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
+Kingston 16G @ 2133 MHz x4 (64G Total)
+SanDisk SD8SBAT256G1122 (256G SSD)
+CentOS 7
 
 ### 3.写性能
 - 以下为**写入速度**与**95/99分位延迟数据**：
@@ -37,7 +46,7 @@
 - 压缩率如下:
 
 ### 5.读性能
-- 内存限制为通过 cgroup 限制数据库的内存使用
+- 内存限制为通过虚拟机设置
 - 其中 RocksDB 开启 allow_mmap_reads 选项，BlockSize 为 16k
 - TerarkDB 使用默认配置选项
 - MySQL 使用默认配置选项
