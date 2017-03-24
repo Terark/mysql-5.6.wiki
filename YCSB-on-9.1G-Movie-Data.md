@@ -34,7 +34,6 @@ Working on English version...
   - 官方原版 MySQL-5.6,使用 InnoDB 作为存储引擎
   - Facebook 的 [MyRocks](https://github.com/facebook/mysql-5.6),使用 RocksDB 作为存储引擎
   - Terark 的 [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb),使用 TerarkDB 作为存储引擎
-- 测试的数据库均运行在虚拟机中,YCSB运行在虚拟机所在系统中
 - 读性能测试均是**均匀分布**与**齐普夫(Zipf)分布**测试
 - 这里测量了读95/99分位延迟数据
 
@@ -44,7 +43,6 @@ Working on English version...
 - Kingston 16G @ 2133 MHz x4 (64G Total)
 - SanDisk SD8SBAT256G1122 (256G SSD)
 - CentOS 7
-- 虚拟机系统: CentOS 7
 
 ### 3.写性能
 - 以下为**写入速度**与**95/99分位延迟数据**：
@@ -55,30 +53,32 @@ Working on English version...
 - 压缩率如下:
 
 ### 5.读性能
-- 内存限制为通过虚拟机设置
+- 内存限制使用 cgroups 达成
 - 其中 RocksDB 开启 allow_mmap_reads 选项，BlockSize 为 16k
 - TerarkDB 使用默认配置选项
 - MySQL 使用默认配置选项
 - MySQL 使用文件IO接口读取文件，cgroups 无法限制系统缓存，所以使用内核参数限制内存
 - 测试客户端均在内网的其他服务器运行
+- 所有的读测试使用16线程,每一线程启动一个连接
 
 所有的读测试均分为**均匀分布**与**齐普夫分布**。
 
-#### 5.1.数据远小于内存（内存32GB）
-- 此时设置虚拟机内存为32GB
+#### 5.1.数据远小于内存（内存64GB）
+- 此时不限制内存,系统内存为64GB
 - RocksDB的 block_cache_size 设为 8G
 - 读95/99分位延迟数据为均匀分布测试结果
 
 #### 5.2.数据略小于内存（内存8GB）
 - 此时设置虚拟机内存为8G
+- 测试 MySQL 时限制系统内存为8.6G,除去系统占用,MySQL所能使用内存为8G
 - RocksDB 的 block_cache_size 设置为 2G 
-- TerarkDB 需要的内存只有 3.8G，远小于8G，不影响性能
+- TerarkDB 需要的内存只有 3.3G，远小于8G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
 
 #### 5.3.数据略大于内存（内存4GB）
 - 此时设置虚拟机内存为4G
 - RocksDB 的 block_cache_size 设置为 1G
-- TerarkDB 需要的内存只有 3.8G，小于4G，不影响性能
+- TerarkDB 需要的内存只有 3.3G，小于4G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
 
 #### 5.4.数据大于内存（内存2GB）
